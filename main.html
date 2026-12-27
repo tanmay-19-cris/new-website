@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#211c35">
+  <title>probablypixl — profile</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="site-page">
+  <main class="scene site-shell">
+    <video class="background-video" src="Peace.mane.mp4" autoplay loop playsinline preload="auto" aria-hidden="true"></video>
+    <div class="haze" aria-hidden="true"></div>
+    <div class="brand-intro" aria-hidden="true">
+      <span class="brand-intro__word">PIXL</span>
+    </div>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open pages menu" aria-expanded="false" aria-controls="page-menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+    </button>
+    <div class="volume-control">
+      <button class="volume-toggle" id="volume-toggle" type="button" aria-label="Mute background audio" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 10v4h4l5 4V6l-5 4H4z"/>
+          <g class="volume-waves">
+            <path d="M16 9a5 5 0 0 1 0 6m2-8a8 8 0 0 1 0 10"/>
+          </g>
+          <path class="volume-muted" d="m16 9 5 6m0-6-5 6"/>
+        </svg>
+      </button>
+      <div class="volume-panel">
+        <label for="background-volume">Volume</label>
+        <input id="background-volume" type="range" min="0" max="100" step="1" value="45" aria-label="Background video volume">
+        <output id="volume-value" for="background-volume">45%</output>
+      </div>
+    </div>
+    <nav class="page-menu" id="page-menu" aria-label="Other pages" hidden>
+      <h2>Pages</h2>
+      <ul>
+        <li><a href="#profile" data-page="profile" aria-current="page">Profile</a></li>
+        <li><a href="#page-1" data-page="page-1">Page 1</a></li>
+        <li><a href="#page-2" data-page="page-2">Page 2</a></li>
+      </ul>
+      <p>Choose a page from this menu.</p>
+    </nav>
+    <div class="page-stack" id="page-stack">
+      <section class="page-slide" id="profile" aria-label="Profile">
+        <section class="profile-card profile-card--intro" aria-label="Profile">
+          <img class="avatar" src="pikachupfpss.PNG" alt="Profile picture">
+          <span class="pronouns">He/him</span>
+          <div class="name-line">
+            <h1>probablypixl</h1>
+          </div>
+          <p class="tagline">Pixl here AKA Thunder.</p>
+          <ul class="details">
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a8 8 0 0 0-8 8c0 5.4 8 12 8 12s8-6.6 8-12a8 8 0 0 0-8-8zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>
+              <span>Somewhere</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4V2h4v2h5a2 2 0 0 1 2 2v3H3V6a2 2 0 0 1 2-2h5zm11 7v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7h7v2h4v-2h7z"/></svg>
+              <span>Website dev</span>
+            </li>
+          </ul>
+          <nav class="social-links" aria-label="Social media links">
+            <a class="social-link" href="https://discord.com/users/1340597422648332408" target="_blank" rel="noopener noreferrer" title="Open Discord profile">
+              <span class="social-icon discord" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path fill="currentColor" d="M19.5 5.3a18 18 0 0 0-4.4-1.4l-.6 1.2a16.5 16.5 0 0 0-5 0l-.6-1.2a18 18 0 0 0-4.4 1.4C1.7 9.2 1 13 1.4 16.8a18 18 0 0 0 5.4 2.7l1.2-2a11 11 0 0 1-1.9-.9l.5-.4c3.6 1.7 7.6 1.7 11.2 0l.5.4a11 11 0 0 1-1.9.9l1.2 2a18 18 0 0 0 5.4-2.7c.5-4.4-.8-8.2-3.5-11.5ZM8.8 14.6c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.4 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/>
+                </svg>
+              </span>
+              <span>Discord</span>
+              <span class="social-status">Open platform</span>
+            </a>
+            <a class="social-link" href="https://www.roblox.com/share?code=c1813ec13b6cdd4480eb8d97de374e4a&amp;type=Profile&amp;source=ProfileShare&amp;stamp=1798375962228" target="_blank" rel="noopener noreferrer" title="Open Roblox profile">
+              <span class="social-icon roblox" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path fill="currentColor" fill-rule="evenodd" d="M6.5.8 23.2 6.5 17.5 23.2.8 17.5 6.5.8Zm3.1 8.9-1.3 3.8 3.8 1.3 1.3-3.8-3.8-1.3Z"/>
+                </svg>
+              </span>
+              <span>Roblox</span>
+              <span class="social-status">Open platform</span>
+            </a>
+          </nav>
+        </section>
+      </section>
+      <section class="page-slide page-slide--embedded" id="page-1" aria-label="Page 1">
+        <iframe src="1.html?embedded=1" title="Page 1" allow="autoplay; encrypted-media; fullscreen"></iframe>
+      </section>
+      <section class="page-slide page-slide--embedded" id="page-2" aria-label="Page 2">
+        <iframe src="2.html?embedded=1" title="Page 2" allow="autoplay"></iframe>
+      </section>
+    </div>
+  </main>
+  <script>
+    const scene = document.querySelector(".scene");
+    const backgroundVideo = document.querySelector(".background-video");
+    const menuToggle = document.querySelector("#menu-toggle");
+    const pageMenu = document.querySelector("#page-menu");
+    const volumeControl = document.querySelector("#background-volume");
+    const volumeValue = document.querySelector("#volume-value");
+    const volumeToggle = document.querySelector("#volume-toggle");
+    const volumeControlContainer = document.querySelector(".volume-control");
+    const pageStack = document.querySelector("#page-stack");
+    const pageSections = Array.from(pageStack.querySelectorAll(".page-slide"));
+    const pageOneFrame = pageStack.querySelector("#page-1 iframe");
+    let youtubePlaybackActive = false;
+    let lastAudibleVolume = Number(volumeControl.value) / 100 || 0.45;
+    let introSoundPlayed = false;
+    let introAudioContext = null;
+    let introAudioGain = null;
+
+    function closeIntroAudio(context) {
+      if (introAudioContext === context) {
+        introAudioContext = null;
+        introAudioGain = null;
+      }
+
+      if (context.state !== "closed") {
+        context.close().catch((error) => {
+          console.error("Could not close the intro audio.", error);
+        });
+      }
+    }
+
+    function playIntroSound() {
+      if (introSoundPlayed || backgroundVideo.muted || backgroundVideo.volume === 0) {
+        return;
+      }
+
+      introSoundPlayed = true;
+      const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextConstructor) {
+        console.info("This browser does not support the intro sound.");
+        return;
+      }
+
+      let context;
+      try {
+        context = new AudioContextConstructor();
+      } catch (error) {
+        console.error("Could not create the intro audio.", error);
+        return;
+      }
+
+      introAudioContext = context;
+      const soundStartedAt = performance.now();
+      let resumeTimer;
+
+      const startSound = () => {
+        if (context.state !== "running" || performance.now() - soundStartedAt > 1600 ||
+            getComputedStyle(document.querySelector(".brand-intro")).visibility === "hidden") {
+          closeIntroAudio(context);
+          return;
+        }
+
+        try {
+          const now = context.currentTime;
+          const masterGain = context.createGain();
+          masterGain.gain.setValueAtTime(backgroundVideo.muted ? 0 : backgroundVideo.volume * 0.55, now);
+          masterGain.connect(context.destination);
+          introAudioGain = masterGain;
+
+          const notes = [
+            { frequency: 392, offset: 0 },
+            { frequency: 523.25, offset: 0.28 },
+            { frequency: 659.25, offset: 0.56 },
+            { frequency: 783.99, offset: 0.84 },
+            { frequency: 1046.5, offset: 1.12 }
+          ];
+
+          notes.forEach((note, index) => {
+            const startAt = now + note.offset;
+            const endAt = startAt + 1.4;
+            const oscillator = context.createOscillator();
+            const envelope = context.createGain();
+            oscillator.type = "sine";
+            oscillator.frequency.setValueAtTime(note.frequency, startAt);
+            envelope.gain.setValueAtTime(0.0001, startAt);
+            envelope.gain.exponentialRampToValueAtTime(0.22, startAt + 0.04);
+            envelope.gain.exponentialRampToValueAtTime(0.0001, endAt);
+            oscillator.connect(envelope);
+            envelope.connect(masterGain);
+            oscillator.start(startAt);
+            oscillator.stop(endAt);
+
+            if (index === notes.length - 1) {
+              oscillator.addEventListener("ended", () => closeIntroAudio(context), { once: true });
+            }
+          });
+        } catch (error) {
+          closeIntroAudio(context);
+          console.error("Could not play the intro sound.", error);
+        }
+      };
+
+      if (context.state === "running") {
+        startSound();
+      } else {
+        resumeTimer = window.setTimeout(() => {
+          if (context.state !== "running") {
+            closeIntroAudio(context);
+            console.info("The browser blocked the intro sound until audio is allowed.");
+          }
+        }, 1600);
+
+        context.resume().then(() => {
+          window.clearTimeout(resumeTimer);
+          startSound();
+        }).catch((error) => {
+          window.clearTimeout(resumeTimer);
+          closeIntroAudio(context);
+          if (error.name === "NotAllowedError") {
+            console.info("The browser blocked the intro sound until audio is allowed.");
+          } else {
+            console.error("Could not start the intro sound.", error);
+          }
+        });
+      }
+    }
+
+    volumeControl.addEventListener("input", () => {
+      backgroundVideo.volume = Number(volumeControl.value) / 100;
+      volumeValue.value = `${volumeControl.value}%`;
+      if (backgroundVideo.volume > 0) {
+        lastAudibleVolume = backgroundVideo.volume;
+      }
+      updateVolumeButton();
+    });
+
+    function updateVolumeButton() {
+      const isMuted = backgroundVideo.muted || backgroundVideo.volume === 0;
+      volumeControlContainer.classList.toggle("is-muted", isMuted);
+      volumeToggle.setAttribute("aria-pressed", String(isMuted));
+      volumeToggle.setAttribute("aria-label", isMuted ? "Unmute background audio" : "Mute background audio");
+      if (introAudioGain && introAudioContext && introAudioContext.state !== "closed") {
+        introAudioGain.gain.setTargetAtTime(isMuted ? 0 : backgroundVideo.volume * 0.55, introAudioContext.currentTime, 0.03);
+      }
+    }
+
+    volumeToggle.addEventListener("click", () => {
+      if (!backgroundVideo.muted && backgroundVideo.volume > 0) {
+        backgroundVideo.muted = true;
+        updateVolumeButton();
+        return;
+      }
+
+      if (backgroundVideo.volume === 0) {
+        backgroundVideo.volume = lastAudibleVolume;
+        volumeControl.value = String(Math.round(lastAudibleVolume * 100));
+        volumeValue.value = `${volumeControl.value}%`;
+      }
+
+      backgroundVideo.muted = false;
+      updateVolumeButton();
+      playIntroSound();
+      backgroundVideo.play().catch((error) => {
+        backgroundVideo.muted = true;
+        updateVolumeButton();
+        if (error.name === "NotAllowedError") {
+          console.info("The browser blocked audio playback. Check the site's autoplay permission.");
+        } else {
+          console.error("Could not enable background audio.", error);
+        }
+      });
+    });
+
+    let activePageIndex = 0;
+
+    function showPage(index) {
+      activePageIndex = Math.max(0, Math.min(index, pageSections.length - 1));
+      pageSections.forEach((section, sectionIndex) => {
+        const isActive = sectionIndex === activePageIndex;
+        section.classList.toggle("is-active", isActive);
+        section.classList.toggle("is-before", sectionIndex < activePageIndex);
+        section.setAttribute("aria-hidden", String(!isActive));
+
+        const frame = section.querySelector("iframe");
+        if (frame) {
+          frame.tabIndex = isActive ? 0 : -1;
+        }
+      });
+
+      pageMenu.querySelectorAll("a[data-page]").forEach((link) => {
+        if (pageSections[activePageIndex].id === link.dataset.page) {
+          link.setAttribute("aria-current", "page");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+    }
+
+    function showPageById(pageId) {
+      const targetIndex = pageSections.findIndex((section) => section.id === pageId);
+      if (targetIndex !== -1) {
+        showPage(targetIndex);
+      }
+    }
+
+    showPage(activePageIndex);
+
+    function setMenuOpen(isOpen) {
+      pageMenu.hidden = !isOpen;
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "Close pages menu" : "Open pages menu");
+    }
+
+    menuToggle.addEventListener("click", () => {
+      setMenuOpen(pageMenu.hidden);
+    });
+
+    pageMenu.addEventListener("click", (event) => {
+      const link = event.target.closest("a[data-page]");
+      if (!link) {
+        return;
+      }
+
+      event.preventDefault();
+      showPageById(link.dataset.page);
+      setMenuOpen(false);
+    });
+
+    window.addEventListener("message", (event) => {
+      if (event.source !== pageOneFrame.contentWindow || !event.data || event.data.type !== "youtube-playback") {
+        return;
+      }
+
+      if (event.data.state === "playing" && !youtubePlaybackActive) {
+        youtubePlaybackActive = true;
+        backgroundVideo.pause();
+      } else if (event.data.state === "stopped" && youtubePlaybackActive) {
+        youtubePlaybackActive = false;
+        backgroundVideo.play().catch((error) => {
+          if (error.name === "NotAllowedError") {
+            console.info("The browser blocked background music after the YouTube video stopped.");
+          } else {
+            console.error("Could not resume the background music.", error);
+          }
+        });
+      }
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!pageMenu.contains(event.target) && !menuToggle.contains(event.target)) {
+        setMenuOpen(false);
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !pageMenu.hidden) {
+        setMenuOpen(false);
+        menuToggle.focus();
+      }
+    });
+
+    for (let i = 0; i < 36; i += 1) {
+      const particle = document.createElement("span");
+      particle.className = "particle";
+      particle.setAttribute("aria-hidden", "true");
+      particle.style.left = `${Math.random() * 100}%`;
+      particle.style.top = `${Math.random() * 100}%`;
+      particle.style.setProperty("--duration", `${8 + Math.random() * 13}s`);
+      particle.style.setProperty("--delay", `${-Math.random() * 18}s`);
+      scene.append(particle);
+    }
+
+    backgroundVideo.volume = Number(volumeControl.value) / 100;
+    backgroundVideo.muted = false;
+    updateVolumeButton();
+    backgroundVideo.play().catch((error) => {
+      if (error.name === "NotAllowedError") {
+        console.info("The browser blocked audible autoplay. Allow autoplay for this site to hear it automatically.");
+      } else {
+        console.error("Could not autoplay the background video.", error);
+      }
+
+      backgroundVideo.muted = true;
+      updateVolumeButton();
+      backgroundVideo.play().catch((mutedError) => {
+        console.error("Could not start the background video.", mutedError);
+      });
+    });
+
+  </script>
+</body>
+</html>

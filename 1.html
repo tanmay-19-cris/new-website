@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#211c35">
+  <title>Page 1 — probablypixl</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="scene">
+    <video class="background-video" src="Peace.mane.mp4" loop playsinline preload="none" aria-hidden="true"></video>
+    <div class="haze" aria-hidden="true"></div>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open pages menu" aria-expanded="false" aria-controls="page-menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+    </button>
+    <div class="volume-control">
+      <button class="volume-toggle" id="volume-toggle" type="button" aria-label="Mute background audio" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 10v4h4l5 4V6l-5 4H4z"/>
+          <g class="volume-waves">
+            <path d="M16 9a5 5 0 0 1 0 6m2-8a8 8 0 0 1 0 10"/>
+          </g>
+          <path class="volume-muted" d="m16 9 5 6m0-6-5 6"/>
+        </svg>
+      </button>
+      <div class="volume-panel">
+        <label for="background-volume">Volume</label>
+        <input id="background-volume" type="range" min="0" max="100" step="1" value="45" aria-label="Background video volume">
+        <output id="volume-value" for="background-volume">45%</output>
+      </div>
+    </div>
+    <nav class="page-menu" id="page-menu" aria-label="Other pages" hidden>
+      <h2>Pages</h2>
+      <ul>
+        <li><a href="main.html">Profile</a></li>
+        <li><a href="1.html" aria-current="page">Page 1</a></li>
+        <li><a href="2.html">Page 2</a></li>
+      </ul>
+      <p>Add links to new HTML pages here.</p>
+    </nav>
+    <section class="profile-card profile-card--video-only" aria-label="Featured video">
+      <div class="video-embed">
+        <iframe
+          id="youtube-video"
+          src="https://www.youtube-nocookie.com/embed/QRB8dxl6hPk?enablejsapi=1&amp;rel=0"
+          title="YouTube video player"
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </section>
+  </main>
+  <script>
+    const backgroundVideo = document.querySelector(".background-video");
+    const menuToggle = document.querySelector("#menu-toggle");
+    const pageMenu = document.querySelector("#page-menu");
+    const volumeControl = document.querySelector("#background-volume");
+    const volumeValue = document.querySelector("#volume-value");
+    const volumeToggle = document.querySelector("#volume-toggle");
+    const volumeControlContainer = document.querySelector(".volume-control");
+    const isEmbedded = new URLSearchParams(window.location.search).get("embedded") === "1";
+    const youtubeFrame = document.querySelector("#youtube-video");
+    let youtubePlaybackActive = false;
+
+    function setBackgroundForYouTube(isPlaying) {
+      if (youtubePlaybackActive === isPlaying) {
+        return;
+      }
+
+      youtubePlaybackActive = isPlaying;
+      if (isEmbedded) {
+        window.parent.postMessage({ type: "youtube-playback", state: isPlaying ? "playing" : "stopped" }, "*");
+      } else if (isPlaying) {
+        backgroundVideo.pause();
+      } else {
+        backgroundVideo.play().catch((error) => {
+          if (error.name === "NotAllowedError") {
+            console.info("The browser blocked background video playback after the YouTube video stopped.");
+          } else {
+            console.error("Could not resume the background video.", error);
+          }
+        });
+      }
+    }
+
+    window.onYouTubeIframeAPIReady = () => {
+      new YT.Player(youtubeFrame, {
+        events: {
+          onReady: (event) => {
+            const state = event.target.getPlayerState();
+            if (state === YT.PlayerState.PLAYING || state === YT.PlayerState.BUFFERING) {
+              setBackgroundForYouTube(true);
+            }
+          },
+          onStateChange: (event) => {
+            if (event.data === YT.PlayerState.PLAYING || event.data === YT.PlayerState.BUFFERING) {
+              setBackgroundForYouTube(true);
+            } else if (event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.ENDED) {
+              setBackgroundForYouTube(false);
+            }
+          }
+        }
+      });
+    };
+
+    const youtubeApi = document.createElement("script");
+    youtubeApi.src = "https://www.youtube.com/iframe_api";
+    document.head.append(youtubeApi);
+
+    function setMenuOpen(isOpen) {
+      pageMenu.hidden = !isOpen;
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "Close pages menu" : "Open pages menu");
+    }
+
+    if (isEmbedded) {
+      document.body.classList.add("embedded-page");
+      backgroundVideo.remove();
+      document.querySelector(".haze").remove();
+      menuToggle.remove();
+      document.querySelector(".volume-control").remove();
+      pageMenu.remove();
+    } else {
+      menuToggle.addEventListener("click", () => {
+        setMenuOpen(pageMenu.hidden);
+      });
+
+      pageMenu.addEventListener("click", (event) => {
+        if (event.target.closest("a")) {
+          setMenuOpen(false);
+        }
+      });
+
+      document.addEventListener("click", (event) => {
+        if (!pageMenu.contains(event.target) && !menuToggle.contains(event.target)) {
+          setMenuOpen(false);
+        }
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !pageMenu.hidden) {
+          setMenuOpen(false);
+          menuToggle.focus();
+        }
+      });
+
+      backgroundVideo.volume = Number(volumeControl.value) / 100;
+      let lastAudibleVolume = backgroundVideo.volume || 0.45;
+
+      function updateVolumeButton() {
+        const isMuted = backgroundVideo.muted || backgroundVideo.volume === 0;
+        volumeControlContainer.classList.toggle("is-muted", isMuted);
+        volumeToggle.setAttribute("aria-pressed", String(isMuted));
+        volumeToggle.setAttribute("aria-label", isMuted ? "Unmute background audio" : "Mute background audio");
+      }
+
+      volumeControl.addEventListener("input", () => {
+        backgroundVideo.volume = Number(volumeControl.value) / 100;
+        volumeValue.value = `${volumeControl.value}%`;
+        if (backgroundVideo.volume > 0) {
+          lastAudibleVolume = backgroundVideo.volume;
+        }
+        updateVolumeButton();
+      });
+
+      volumeToggle.addEventListener("click", () => {
+        if (!backgroundVideo.muted && backgroundVideo.volume > 0) {
+          backgroundVideo.muted = true;
+          updateVolumeButton();
+          return;
+        }
+
+        if (backgroundVideo.volume === 0) {
+          backgroundVideo.volume = lastAudibleVolume;
+          volumeControl.value = String(Math.round(lastAudibleVolume * 100));
+          volumeValue.value = `${volumeControl.value}%`;
+        }
+
+        backgroundVideo.muted = false;
+        updateVolumeButton();
+        backgroundVideo.play().catch((error) => {
+          backgroundVideo.muted = true;
+          updateVolumeButton();
+          if (error.name === "NotAllowedError") {
+            console.info("The browser blocked audio playback. Check the site's autoplay permission.");
+          } else {
+            console.error("Could not enable background audio.", error);
+          }
+        });
+      });
+
+      backgroundVideo.muted = false;
+      updateVolumeButton();
+      backgroundVideo.play().catch((error) => {
+        if (error.name !== "NotAllowedError") {
+          console.error("Could not autoplay the background video.", error);
+        }
+
+        backgroundVideo.muted = true;
+        updateVolumeButton();
+        backgroundVideo.play().catch((mutedError) => {
+          console.error("Could not start the background video.", mutedError);
+        });
+      });
+    }
+  </script>
+</body>
+</html>
